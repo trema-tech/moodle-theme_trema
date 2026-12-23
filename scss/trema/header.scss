@@ -168,7 +168,7 @@
 
         .dropdown-menu {
             top: 4rem;
-            right: -60px;
+            right: 0;
         }
 
         .avatar.current {
@@ -179,7 +179,7 @@
         }
         .dropdown-menu {
             top: 2.5rem;
-            right: -60px;
+            right: 0;
             padding-top: 1rem;
             border: none;
             background: transparent;
@@ -196,7 +196,7 @@
                 border-bottom: 9px solid #fff;
                 position: absolute;
                 top: 8px;
-                right: 90px;
+                right: 30px;
                 z-index: 1001;
             }
             &:after {
@@ -207,7 +207,7 @@
                 border-bottom: 9px solid rgba(0, 0, 0, .5);
                 position: absolute;
                 top: 7px;
-                right: 90px;
+                right: 30px;
                 z-index: 2;
             }
         }
@@ -334,6 +334,19 @@
     margin-top: 4em;
 }
 
+// Small phones: the user navigation (dark mode and edit mode switches, notifications, messages and user menu) must fit
+// in the navbar. The dark mode switch keeps its sun icon.
+@media (max-width: 575.98px) {
+    #page-wrapper .navbar {
+        .usermenu {
+            margin-right: 0;
+        }
+        .kraus-layout-dark .icon-moon {
+            display: none;
+        }
+    }
+}
+
 @media (max-width: 767.98px) {
     #page-wrapper .navbar {
         padding: 0 .5rem;
@@ -359,6 +372,11 @@
             .dropdown .dropdown-toggle {
                 padding: 0;
 
+            }
+            // Without the toggle padding the avatar moves, so the arrow of the menu moves with it.
+            .dropdown-menu:before,
+            .dropdown-menu:after {
+                right: 18px;
             }
         }
     }

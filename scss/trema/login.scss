@@ -343,6 +343,10 @@ body#page-login-verify_age_location {
         padding: 3rem;
         box-shadow: 0 .5rem 1rem rgb(0 0 0 / .15);
         margin-bottom: 2rem;
+        // On phones the 3rem padding makes the form wider than the screen.
+        @media (max-width: 575.98px) {
+            padding: 1.5rem 1rem;
+        }
     }
     .login-wrapper {
         display: flex;
