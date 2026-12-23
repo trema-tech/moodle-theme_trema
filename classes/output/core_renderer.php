@@ -136,7 +136,8 @@ class core_renderer extends \theme_boost\output\core_renderer {
         // If still no favicon found, fallback to the webserver's favicon.ico.
         if (empty($favicon)) {
             $parsedurl = parse_url($CFG->wwwroot);
-            $favicon = $parsedurl['scheme'] . '://' . $parsedurl['host'] . '/favicon.ico';
+            $port = isset($parsedurl['port']) ? ':' . $parsedurl['port'] : '';
+            $favicon = $parsedurl['scheme'] . '://' . $parsedurl['host'] . $port . '/favicon.ico';
             // If there isn't any, the browser will fallback to its own default favicon.
         }
 
@@ -189,9 +190,11 @@ class core_renderer extends \theme_boost\output\core_renderer {
             }
 
             // Determine label for top level menu item.
-            if ($showlang) { // Globe + current language name.
+            if ($showlang) {
+                // Globe + current language name.
                 $strlang = $currentlang;
-            } else { // Just the globe.
+            } else {
+                // Just the globe.
                 $strlang = '';
             }
             // Add top level menu item.
@@ -212,9 +215,6 @@ class core_renderer extends \theme_boost\output\core_renderer {
             }
 
             if (isset($context)) {
-                global $CFG;
-                $databs = $CFG->branch >= 500 ? 'bs-' : '';
-                $context->databs = $databs;
                 return $this->render_from_template('theme_trema/lang_menu', $context);
             }
         }

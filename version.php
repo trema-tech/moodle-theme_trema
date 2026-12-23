@@ -28,11 +28,11 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-$plugin->version   = 2026112701;
+$plugin->version   = 2026122200;
 $plugin->release   = '5.3.0.0';
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->requires  = 2022112800; // Moodle 4.1 LTS - Build: 20221128.
+$plugin->requires  = 2025041400; // Moodle 5.0 - Build: 20250414.
 $plugin->component = 'theme_trema';
 $plugin->dependencies = [
-    'theme_boost'  => 2022112800, // Moodle 4.1 LTS.
+    'theme_boost'  => 2025041400, // Moodle 5.0.
 ];

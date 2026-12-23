@@ -26,7 +26,7 @@
     }
 }}
 <div class="container box large bordered">
-    <div class="jumbotron w-100 py-5 mx-auto bg-light rounded-3">
+    <div class="jumbotron w-100 py-5 px-4 mb-4 mx-auto bg-light rounded-3">
         <h1 class="display-3">Trema Style Guide</h1>
         <p class="lead">Examples of various elements styled with Bootstrap in the Trema theme.</p>
     </div>
@@ -99,12 +99,12 @@ print 'It took ' + i + ' iterations to sort the deck.';
         </div>
         <h3>Icons</h3>
         <ul class="list-group list-group-horizontal list-unstyled mb-3">
-            <li class="d-inline m-r-1"><a href="#"><i class="icon fa fa-2x fa-twitter" role="tooltip" aria-hidden="true" title="Twitter"></i><span class="fa-sr-only">Twitter</span></a></li>
-            <li class="d-inline m-r-1"><a href="#"><i class="icon fa fa-2x fa-facebook" role="tooltip" aria-hidden="true" title="Facebook"></i><span class="fa-sr-only">Facebook</span></a></li>
-            <li class="d-inline m-r-1"><a href="#"><i class="icon fa fa-2x fa-instagram" role="tooltip" aria-hidden="true" title="Instagram"></i><span class="fa-sr-only">Instagram</span></a></li>
-            <li class="d-inline m-r-1"><a href="#"><i class="icon fa fa-2x fa-github" role="tooltip" aria-hidden="true" title="GitHub"></i><span class="fa-sr-only">GitHub</span></a></li>
-            <li class="d-inline m-r-1"><a href="#"><i class="icon fa fa-2x fa-dribbble" role="tooltip" aria-hidden="true" title="Dribbble"></i><span class="fa-sr-only">Dribbble</span></a></li>
-            <li class="d-inline m-r-1"><a href="#"><i class="icon fa fa-2x fa-tumblr" role="tooltip" aria-hidden="true" title="Tumblr"></i><span class="fa-sr-only">Tumblr</span></a></li>
+            <li class="d-inline me-1"><a href="#"><i class="icon fa fa-2x fa-twitter" role="tooltip" aria-hidden="true" title="Twitter"></i><span class="fa-sr-only">Twitter</span></a></li>
+            <li class="d-inline me-1"><a href="#"><i class="icon fa fa-2x fa-facebook" role="tooltip" aria-hidden="true" title="Facebook"></i><span class="fa-sr-only">Facebook</span></a></li>
+            <li class="d-inline me-1"><a href="#"><i class="icon fa fa-2x fa-instagram" role="tooltip" aria-hidden="true" title="Instagram"></i><span class="fa-sr-only">Instagram</span></a></li>
+            <li class="d-inline me-1"><a href="#"><i class="icon fa fa-2x fa-github" role="tooltip" aria-hidden="true" title="GitHub"></i><span class="fa-sr-only">GitHub</span></a></li>
+            <li class="d-inline me-1"><a href="#"><i class="icon fa fa-2x fa-dribbble" role="tooltip" aria-hidden="true" title="Dribbble"></i><span class="fa-sr-only">Dribbble</span></a></li>
+            <li class="d-inline me-1"><a href="#"><i class="icon fa fa-2x fa-tumblr" role="tooltip" aria-hidden="true" title="Tumblr"></i><span class="fa-sr-only">Tumblr</span></a></li>
         </ul>
         <h3>Buttons</h3>
         <h4>Classes</h4>
@@ -175,9 +175,7 @@ print 'It took ' + i + ' iterations to sort the deck.';
         <div class="alert alert-dark" role="alert">A simple dark alert — <a href="#">check it out!</a></div>
         <div class="col-md-12">
             <div class="alert alert-primary alert-dismissable show fade" role="alert">
-                <button type="button" class="close btn-close" data-dismiss="alert" data-bs-dismiss="alert" aria-label="Close">
-                    <span aria-hidden="true">×</span>
-                </button>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                 After reading this message, you can close it.
             </div>
         </div>
@@ -315,12 +313,11 @@ print 'It took ' + i + ' iterations to sort the deck.';
                     <div id="fitem_id_username" class="mb-3 row fitem">
                         <div class="col-md-3">
                             <span class="float-sm-end text-nowrap">
-                                <a class="btn btn-link p-0" role="button" aria-label="{{#str}} help {{/str}}" data-container="body" data-bs-container="body" data-toggle="popover" data-bs-toggle="popover"
-                                    data-placement="right" data-bs-placement="right"
-                                    data-content="<div class=&quot;no-overflow&quot;><p>Vis ac commodo adipiscing arcu aliquet...</p></div>"
+                                <a class="btn btn-link p-0" role="button" aria-label="{{#str}} help {{/str}}" data-bs-container="body" data-bs-toggle="popover"
+                                    data-bs-placement="right"
                                     data-bs-content="<div class=&quot;no-overflow&quot;><p>Vis ac commodo adipiscing arcu aliquet...</p></div>"
-                                    data-html="true" data-bs-html="true"
-                                    tabindex="0" data-trigger="focus" data-bs-trigger="focus">
+                                    data-bs-html="true"
+                                    tabindex="0" data-bs-trigger="focus">
                                     <i class="icon fa fa-question-circle text-info fa-fw" aria-hidden="true"></i>
                                 </a>
                             </span>

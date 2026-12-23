@@ -28,9 +28,6 @@
 
 defined('MOODLE_INTERNAL') || die();
 
-if ($CFG->branch <= 402) {
-    user_preference_allow_ajax_update('drawer-open-nav', PARAM_ALPHA);
-}
 require_once($CFG->libdir . '/behat/lib.php');
 require_once("$CFG->dirroot/theme/trema/locallib.php");
 
@@ -67,7 +64,7 @@ if ($PAGE->has_secondary_navigation()) {
     $secondarynavigation = $moremenu->export_for_template($OUTPUT);
     $overflowdata = $PAGE->secondarynav->get_overflow_menu_data();
     if (!is_null($overflowdata)) {
-        $overflow = $overflowdata->export_for_template($OUTPUT);
+        $overflow = theme_trema_overflow_menu($overflowdata, $OUTPUT);
     }
 }
 
@@ -84,7 +81,6 @@ $headercontent = $header->export_for_template($renderer);
 
 $pluginsettings = get_config("theme_trema");
 $context = \context_system::instance();
-$databs = $CFG->branch >= 500 ? 'bs-' : '';
 
 $templatecontext = [
     'sitename' => \format_string($SITE->shortname, true, ['context' => $context, 'escape' => false]),
@@ -110,7 +106,6 @@ $templatecontext = [
     'enabletremafooter' => $pluginsettings->enabletremafooter ?? false,
     'footerinfo' => !empty($pluginsettings->enablefooterinfo),
     'showbranding' => !empty($pluginsettings->showbranding),
-    'databs' => $databs,
     'hassidebaricons' => $CFG->branch >= 502, // Moodle 5.2+ drawer toggle icons.
 ];
 

@@ -94,12 +94,12 @@
                 {{#courseindex}}
                     <div class="drawer-toggler drawer-left-toggle open-nav">
                         <button
-                            class="btn icon-no-margin"
+                            class="btn {{#hassidebaricons}}btn-icon icon-size-3{{/hassidebaricons}}{{^hassidebaricons}}icon-no-margin{{/hassidebaricons}}"
                             data-toggler="drawers"
                             data-action="toggle"
                             data-target="theme_boost-drawers-courseindex"
-                            data-{{databs}}toggle="tooltip"
-                            data-{{databs}}placement="right"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="right"
                             title="{{#str}}opendrawerindex, core{{/str}}"
                         >
                             <span class="visually-hidden">{{#str}}opendrawerindex, core{{/str}}</span>
@@ -116,12 +116,12 @@
                 {{#hasblocks}}
                     <div class="drawer-toggler drawer-right-toggle ms-auto">
                         <button
-                            class="btn icon-no-margin"
+                            class="btn {{#hassidebaricons}}btn-icon icon-size-3{{/hassidebaricons}}{{^hassidebaricons}}icon-no-margin{{/hassidebaricons}}"
                             data-toggler="drawers"
                             data-action="toggle"
                             data-target="theme_boost-drawers-blocks"
-                            data-{{databs}}toggle="tooltip"
-                            data-{{databs}}placement="right"
+                            data-bs-toggle="tooltip"
+                            data-bs-placement="right"
                             title="{{#str}}opendrawerblocks, core{{/str}}"
                         >
                             <span class="visually-hidden">{{#str}}opendrawerblocks, core{{/str}}</span>
@@ -139,11 +139,11 @@
             <h1 class="visually-hidden container pb-0 mb-0 mt-5">{{sitename}}</h1>
         {{#showbanner}}
         {{#ifcarrousel}}
-            <div id="carouselTrema" class="carousel slide {{^frontpagecarrousel}}d-none{{/frontpagecarrousel}}" data-{{databs}}ride="carousel">
+            <div id="carouselTrema" class="carousel slide {{^frontpagecarrousel}}d-none{{/frontpagecarrousel}}" data-bs-ride="carousel">
                 <div class="carousel-inner">
                     <ol class="carousel-indicators ">
                         {{#frontpagecarrousel}}
-                            <li data-{{databs}}target="#carouselTrema" data-{{databs}}slide-to="{{index}}" class="{{active}}"></li>
+                            <li data-bs-target="#carouselTrema" data-bs-slide-to="{{index}}" class="{{active}}"></li>
                         {{/frontpagecarrousel}}
                     </ol>
                     {{#frontpagecarrousel}}
@@ -158,11 +158,11 @@
                     </div>
                     {{/frontpagecarrousel}}
                     {{#ifcarrousel}}
-                    <a class="carousel-control-prev" href="#carouselTrema" role="button" data-{{databs}}target="#carouselTrema" data-{{databs}}slide="prev">
+                    <a class="carousel-control-prev" href="#carouselTrema" role="button" data-bs-target="#carouselTrema" data-bs-slide="prev">
                         <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                         <span class="visually-hidden">{{#str}} previous, core {{/str}}</span>
                     </a>
-                    <a class="carousel-control-next" href="#carouselTrema" role="button" data-{{databs}}slide="next" data-{{databs}}target="#carouselTrema">
+                    <a class="carousel-control-next" href="#carouselTrema" role="button" data-bs-slide="next" data-bs-target="#carouselTrema">
                         <span class="carousel-control-next-icon" aria-hidden="true"></span>
                         <span class="visually-hidden">{{#str}} next, core {{/str}}</span>
                     </a>
@@ -218,7 +218,7 @@
                         {{> core/activity_header }}
                     {{/headercontent}}
                     {{#overflow}}
-                        {{> core/url_select}}
+                        {{> core/tertiary_navigation_selector}}
                     {{/overflow}}
                     {{{ output.main_content }}}
                     {{{ output.activity_navigation }}}
