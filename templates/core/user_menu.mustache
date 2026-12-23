@@ -55,6 +55,10 @@
 <div class="usermenu">
     {{#unauthenticateduser}}
         <span class="login ps-2">
+            {{#guest}}
+                {{#str}} loggedinasguest, core {{/str}}
+                <div class="divider border-start h-75 align-self-center mx-2"></div>
+            {{/guest}}
             {{#url}}
                 <a href="{{url}}">{{#str}} login, core {{/str}}</a>
             {{/url}}
@@ -62,14 +66,14 @@
     {{/unauthenticateduser}}
     {{^unauthenticateduser}}
         <div class="dropdown show">
-            <a href="#" role="button" id="user-menu-toggle" data-{{databs}}toggle="dropdown" aria-label="{{#str}}usermenu{{/str}}"
+            <a href="#" role="button" id="user-menu-toggle" data-bs-toggle="dropdown" aria-label="{{#str}}usermenu{{/str}}"
                aria-haspopup="true" aria-controls="user-action-menu" class="btn dropdown-toggle">
                 <span class="userbutton">
                     {{> core/user_menu_metadata }}
                 </span>
             </a>
-            <div id="user-action-menu" class="dropdown-menu dropdown-menu-right dropdown-menu-end">
-                <div id="usermenu-carousel" class="carousel slide" data-touch="false" data-interval="false" data-keyboard="false">
+            <div id="user-action-menu" class="dropdown-menu dropdown-menu-end">
+                <div id="usermenu-carousel" class="carousel slide" data-bs-touch="false" data-bs-interval="false" data-bs-keyboard="false">
                     <div class="carousel-inner">
                         <div id="carousel-item-main" class="carousel-item active" role="menu" tabindex="-1" aria-label="{{#str}}user{{/str}}">
                             {{> core/user_action_menu_items }}

@@ -35,12 +35,6 @@ $addblockbutton = $OUTPUT->addblockbutton();
 // Get theme settings.
 $pluginsettings = get_config("theme_trema");
 
-if ($CFG->branch <= 402) {
-    user_preference_allow_ajax_update('drawer-open-nav', PARAM_ALPHA);
-    user_preference_allow_ajax_update('drawer-open-index', PARAM_BOOL);
-    user_preference_allow_ajax_update('drawer-open-block', PARAM_BOOL);
-}
-
 if (isloggedin()) {
     $courseindexopen = (get_user_preferences('drawer-open-index', true) == true);
     $blockdraweropen = (get_user_preferences('drawer-open-block') == true);
@@ -83,7 +77,7 @@ if ($PAGE->has_secondary_navigation()) {
     $secondarynavigation = $moremenu->export_for_template($OUTPUT);
     $overflowdata = $PAGE->secondarynav->get_overflow_menu_data();
     if (!is_null($overflowdata)) {
-        $overflow = $overflowdata->export_for_template($OUTPUT);
+        $overflow = theme_trema_overflow_menu($overflowdata, $OUTPUT);
     }
 }
 
@@ -98,7 +92,6 @@ $regionmainsettingsmenu = $buildregionmainsettings ? $OUTPUT->region_main_settin
 $header = $PAGE->activityheader;
 $headercontent = $header->export_for_template($renderer);
 $context = \context_system::instance();
-$databs = $CFG->branch >= 500 ? 'bs-' : '';
 
 // Course index drawer heading (Moodle 5.2+).
 $hascourseindexheading = $CFG->branch >= 502 && !empty($courseindex);
@@ -137,7 +130,6 @@ $templatecontext = [
     'defaultfooter' => \format_text($pluginsettings->defaultfooter ?? '', FORMAT_HTML, ['context' => $context, 'noclean' => true]),
     'footerinfo' => !empty($pluginsettings->enablefooterinfo),
     'showbranding' => !empty($pluginsettings->showbranding),
-    'databs' => $databs,
     'hassidebaricons' => $CFG->branch >= 502, // Moodle 5.2+ drawer toggle icons.
 ];
 

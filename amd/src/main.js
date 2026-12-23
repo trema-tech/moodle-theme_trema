@@ -20,8 +20,7 @@
  *              carousel so it auto-cycles, and adds left/right touch swipe support.
  *              Bootstrap 5's data-API auto-init can miss carousels when the JS module
  *              loads after DOMContentLoaded, and Bootstrap's native touch handling is
- *              inconsistent across the BS4/BS5 versions this theme supports, so swipe
- *              gestures are wired up explicitly.
+ *              inconsistent, so swipe gestures are wired up explicitly.
  * @copyright   2023 Rodrigo Mady <rodrigo.mady@moodle.org>
  * @copyright   2025 TNG Consulting Inc. - {@link https://www.tngconsulting.ca/}
  * @author      Rodrigo Mady
@@ -29,7 +28,7 @@
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-define(['jquery', 'theme_boost/bootstrap/carousel'], function($, CarouselModule) {
+define(['theme_boost/bootstrap/carousel'], function(CarouselModule) {
     const Carousel = (CarouselModule && (CarouselModule.default || CarouselModule)) || null;
     return {
         init: function() {
@@ -47,7 +46,6 @@ define(['jquery', 'theme_boost/bootstrap/carousel'], function($, CarouselModule)
             let goPrev = function() {
                 // Placeholder until a carousel implementation is found below.
             };
-            // Bootstrap 5 (Moodle 4.5+): static getOrCreateInstance.
             if (Carousel && typeof Carousel.getOrCreateInstance === 'function') {
                 const instance = Carousel.getOrCreateInstance(carouselEl, {ride: 'carousel'});
                 goNext = function() {
@@ -55,15 +53,6 @@ define(['jquery', 'theme_boost/bootstrap/carousel'], function($, CarouselModule)
                 };
                 goPrev = function() {
                     instance.prev();
-                };
-            } else if ($.fn && typeof $.fn.carousel === 'function') {
-                // Bootstrap 4 (Moodle 4.1-4.4): jQuery plugin.
-                $(carouselEl).carousel({ride: 'carousel'});
-                goNext = function() {
-                    $(carouselEl).carousel('next');
-                };
-                goPrev = function() {
-                    $(carouselEl).carousel('prev');
                 };
             }
             // Left/right touch swipe. Passive listeners: we only read coordinates and

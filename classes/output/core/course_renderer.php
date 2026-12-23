@@ -25,6 +25,7 @@
  * @author      Michael Milette
  * @license     http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
+
 namespace theme_trema\output\core;
 
 use core_course_category;
@@ -207,7 +208,6 @@ class course_renderer extends \core_course_renderer {
      * @return string
      */
     protected function coursecat_coursebox_content(coursecat_helper $chelper, $course) {
-        global $CFG;
         if ($course instanceof stdClass) {
             $course = new core_course_list_element($course);
         }
@@ -291,9 +291,9 @@ class course_renderer extends \core_course_renderer {
         }
 
         // Display course summary.
-        $databs = $CFG->branch >= 500 ? 'bs-' : '';
         if (!empty($summarytype) && ($course->has_summary())) {
-            if ($summarytype == 'popover') { // See more button.
+            if ($summarytype == 'popover') {
+                // See more button.
                 $options = ['noclean' => true, 'para' => false];
                 $content .= html_writer::start_tag('div', ['class' => 'card-see-more text-center']);
                 $content .= html_writer::start_tag(
@@ -303,18 +303,19 @@ class course_renderer extends \core_course_renderer {
                         'id' => "course-popover-{$course->id}",
                         'role' => 'button',
                         'tabindex' => '0',
-                        "data-{$databs}region" => 'popover-region-toggle',
-                        "data-{$databs}toggle" => 'popover',
-                        "data-{$databs}placement" => 'right',
-                        "data-{$databs}content" => $chelper->get_course_formatted_summary($course, $options),
-                        "data-{$databs}html" => 'true',
-                        "data-{$databs}trigger" => 'focus',
+                        'data-region' => 'popover-region-toggle',
+                        'data-bs-toggle' => 'popover',
+                        'data-bs-placement' => 'right',
+                        'data-bs-content' => $chelper->get_course_formatted_summary($course, $options),
+                        'data-bs-html' => 'true',
+                        'data-bs-trigger' => 'focus',
                     ]
                 );
                 $content .= get_string('summarybutton_text', 'theme_trema');
                 $content .= html_writer::end_tag('div');
                 $content .= html_writer::end_tag('div'); // End summary.
-            } else if ($summarytype == 'modal') { // Description button.
+            } else if ($summarytype == 'modal') {
+                // Description button.
                 $modal = [
                     'body' => $chelper->get_course_formatted_summary(
                         $course,
@@ -322,12 +323,12 @@ class course_renderer extends \core_course_renderer {
                     ),
                     'title' => \format_string($course->fullname),
                     'uniqid' => $course->id,
-                    'databs' => $databs,
                     'classes' => "modal-$course->id",
                     'courselink' => new moodle_url('/course/view.php', ['id' => $course->id]),
                 ];
                 $content .= $this->output->render_from_template('theme_trema/course_summary_modal', $modal);
-            } else if ($summarytype == 'link') { // Go To The Course button.
+            } else if ($summarytype == 'link') {
+                // Go To The Course button.
                 $content .= html_writer::start_tag('div', ['class' => 'card-course-link text-center']);
                 $content .= html_writer::tag(
                     'div',

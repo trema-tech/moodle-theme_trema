@@ -118,7 +118,8 @@ $cardtitledefault = get_string('cardtitle', $themename);
 $cardsubtitledefault = get_string('cardsubtitle', $themename);
 
 // Set some settings so that they can initially have a default value but later be set blank.
-if ($numberofcarousel === false) { // Not set yet.
+if ($numberofcarousel === false) {
+    // Not set yet.
     // Initialize some default values.
     $numberofcarousel = 1;
     set_config('frontpagetitledefault', $frontpagetitledefault, $themename);

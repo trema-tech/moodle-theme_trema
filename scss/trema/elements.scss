@@ -232,7 +232,6 @@ body #page {
     }
 
     // Correct the alignment of the help icon with popover.
-    a.btn[data-toggle="popover"],
     a.btn[data-bs-toggle="popover"] {
         line-height: 1.5;
     }
@@ -347,7 +346,6 @@ body #page {
         }
     }
 
-    .form-group,
     .mb-3 {
         margin-bottom: 0.8rem;
     }
@@ -364,19 +362,6 @@ body #page {
     .userselector select {
         height: auto;
         background-image: none;
-    }
-
-    form .form-inline {
-        input[type="text"] {
-            display: inline-block;
-        }
-        .sr-only + select,
-        .visually-hidden + select {
-            display: inline-block;
-            width: 70%;
-            background-position: 98%;
-            padding-right: 3rem;
-        }
     }
 
     // Style for search with down-arrow.
@@ -529,10 +514,6 @@ body.path-mod-quiz {
     .drawer-toggles .drawer-left-toggle .btn,
     .input-group > .input-group-append > .btn,
     .input-group > .input-group-append > .input-group-text,
-    .input-group > .input-group-prepend:not(:first-child) > .btn,
-    .input-group > .input-group-prepend:not(:first-child) > .input-group-text,
-    .input-group > .input-group-prepend:first-child > .btn:not(:first-child),
-    .input-group > .input-group-prepend:first-child > .input-group-text:not(:first-child),
     .input-group > .btn:not(:first-child),
     .input-group > .input-group-text:not(:first-child) {
         border-top-left-radius: 0 !important;
@@ -556,15 +537,9 @@ body.path-mod-quiz {
     .course-card-deck .card {
         border-radius: 0.5rem;
     }
-    .badge,
-    [class^="badge-"] {
+    .badge {
         border-radius: 0.2rem;
     }
-}
-
-.badge-pill,
-.badge-pill [class^="badge-"] {
-    border-radius: 1.5rem;
 }
 
 // For "Hidden from Student" badge (Moodle 4.4+).

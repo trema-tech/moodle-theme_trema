@@ -66,7 +66,7 @@ if ($PAGE->has_secondary_navigation()) {
     $secondarynavigation = $moremenu->export_for_template($OUTPUT);
     $overflowdata = $PAGE->secondarynav->get_overflow_menu_data();
     if (!is_null($overflowdata)) {
-        $overflow = $overflowdata->export_for_template($OUTPUT);
+        $overflow = theme_trema_overflow_menu($overflowdata, $OUTPUT);
     }
 }
 
@@ -121,7 +121,6 @@ if ($numberofimages > 1) {
 }
 
 $regionmainsettingsmenu = $OUTPUT->region_main_settings_menu();
-$databs = $CFG->branch >= 500 ? 'bs-' : '';
 
 $templatecontext = [
     'sitename' => \format_string($SITE->shortname, true, ['context' => $context, 'escape' => false]),
@@ -168,7 +167,6 @@ $templatecontext = [
     'enabletremafooter' => $pluginsettings->enabletremafooter ?? false,
     'footerinfo' => !empty($pluginsettings->enablefooterinfo),
     'showbranding' => !empty($pluginsettings->showbranding),
-    'databs' => $databs,
     'hassidebaricons' => $CFG->branch >= 502, // Moodle 5.2+ drawer toggle icons.
 ];
 

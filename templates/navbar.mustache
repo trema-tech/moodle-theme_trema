@@ -20,7 +20,7 @@
     Page navbar.
 
     Context variables required for this template:
-    * config.wwwroot: The wwwroot of the site.
+    * config.homeurl: The home page of the user (dashboard or site home).
     * sitename: The name of the site.
     * output.should_display_navbar_logo: Whether the navbar logo should be displayed.
     * output.get_compact_logo_url: The URL of the compact logo.
@@ -35,11 +35,11 @@
 
     Example context (json):
     {
-        "config.wwwroot": "https://example.com",
+        "config.homeurl": "https://example.com/my/",
         "sitename": "Moodle",
         "output.should_display_navbar_logo": true,
         "output.get_compact_logo_url": "https://example.com/theme/image.php/boost/theme/1610130847/logo",
-        "output.search_box": "<form class=\"form-inline my-2 my-lg-0\" action=\"https://example.com/course/search.php\" method=\"get\"><input class=\"form-control mr-sm-2\" type=\"search\" name=\"search\" placeholder=\"Search courses\" aria-label=\"Search\"><button class=\"btn btn-outline-success my-2 my-sm-0\" type=\"submit\">Search</button></form>",
+        "output.search_box": "<form class=\"d-flex my-2 my-lg-0\" action=\"https://example.com/course/search.php\" method=\"get\"><input class=\"form-control me-sm-2\" type=\"search\" name=\"search\" placeholder=\"Search courses\" aria-label=\"Search\"><button class=\"btn btn-outline-success my-2 my-sm-0\" type=\"submit\">Search</button></form>",
         "output.navbar_plugin_output": "<div class=\"navbar-plugin-output\"></div>",
         "output.edit_switch": "<div class=\"edit-switch\">...</div>",
         "output.page_heading_menu": "<li class=\"nav-item\"><a class=\"nav-link\" href=\"https://example.com\">Home</a></li>",
@@ -56,7 +56,7 @@
         <span class="visually-hidden">{{#str}}sidepanel, core{{/str}}</span>
     </button>
 
-    <a href="{{{ config.wwwroot }}}" class="navbar-brand d-flex align-items-center p-0 me-4 aabtn">
+    <a href="{{{ config.homeurl }}}" class="navbar-brand d-flex align-items-center p-0 me-4 aabtn">
         {{# output.should_display_navbar_logo }}
             <img src="{{output.get_compact_logo_url}}" class="logo me-1" alt="{{sitename}}">
         {{/ output.should_display_navbar_logo }}

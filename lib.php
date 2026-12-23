@@ -317,13 +317,6 @@ function theme_trema_get_main_scss_content($theme) {
         $scss .= file_get_contents("$CFG->dirroot/theme/trema/scss/preset/default.scss");
     }
 
-    // Moodle 4.x (Bootstrap 4): add the Bootstrap 5 classes used in Trema's templates.
-    if ((int)$CFG->branch < 500) {
-        // Moodle 4.5 already provides the start/end spacing, float, text and border classes.
-        $scss .= '$trema-bs5-bridge: ' . ((int)$CFG->branch < 405 ? 'true' : 'false') . ";\n";
-        $scss .= file_get_contents("$CFG->dirroot/theme/trema/scss/bs5-compat.scss");
-    }
-
     if (empty($theme->settings->enabletremalines)) {
         $scss .= "%border-frequency { &:before, &:after { content: none !important;}}";
     }
@@ -342,9 +335,7 @@ function theme_trema_get_main_scss_content($theme) {
     }
 
     // Dark mode support for local_boost_dark.
-    if ((int)$CFG->branch >= 500) {
-        $scss .= file_get_contents("$CFG->dirroot/theme/trema/scss/trema/darkmode.scss");
-    }
+    $scss .= file_get_contents("$CFG->dirroot/theme/trema/scss/trema/darkmode.scss");
 
     // Compensate for long site names.
     $sitenamefontscale = strlen($SITE->shortname) < 36 ? '1' : '0.75';
@@ -538,4 +529,19 @@ function theme_trema_get_missing_profile_fields(): array {
         }
     }
     return $missingfields;
+}
+
+/**
+ * Template data of the tertiary navigation selector (the "overflow" menu of the secondary navigation).
+ *
+ * Like Boost, it shows the URL select of the secondary navigation as the accessible select menu.
+ *
+ * @param url_select $overflowdata Overflow menu, from $PAGE->secondarynav->get_overflow_menu_data().
+ * @param renderer_base $output
+ * @return stdClass Context of core/tertiary_navigation_selector.
+ */
+function theme_trema_overflow_menu(url_select $overflowdata, renderer_base $output): stdClass {
+    $selectmenu = new \core\output\select_menu('tertiarynavigation', $overflowdata->urls, $overflowdata->selected);
+    $selectmenu->set_label($overflowdata->label, $overflowdata->labelattributes);
+    return $selectmenu->export_for_template($output);
 }
